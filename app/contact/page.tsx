@@ -1,9 +1,10 @@
 import ContactPageUI from "@/components/page/ContactPageUI";
 import { Metadata } from "next";
+import { seoContent } from "@/utils/content";
 
 
 export const metadata: Metadata = {
-    title: "ENTAPP TECH | Contact",
+    title: seoContent.contact.title,
   };
 
 const Contact = () => {

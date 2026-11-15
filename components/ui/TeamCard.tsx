@@ -1,7 +1,7 @@
-import Image from "next/image";
+// import Image from "next/image";
 import { item } from "@/utils/motion";
 import { motion } from "framer-motion";
-import { urlFor } from "@/lib/sanity";
+// import { urlFor } from "@/lib/sanity";
 
 // Define the props interface
 interface TeamCardProps {
@@ -20,7 +20,7 @@ const TeamCard: React.FC<TeamCardProps> = ({
   onClick,
   _id
 }) => {
-  const imageUrl = image ? urlFor(image).url() : '/images/image.png';
+  // const imageUrl = image ? urlFor(image).url() : '/images/image.png';
 
   return (
     <motion.div
@@ -28,7 +28,8 @@ const TeamCard: React.FC<TeamCardProps> = ({
       className="font-montserrat cursor-pointer group"
       onClick={() => onClick(_id)}
     >
-      <div className="relative overflow-hidden">
+      {/* Images commented out for now */}
+      {/* <div className="relative overflow-hidden">
         <Image
           src={imageUrl}
           alt={name}
@@ -37,12 +38,12 @@ const TeamCard: React.FC<TeamCardProps> = ({
           className="w-full h-[350px] object-cover group-hover:scale-105 transition-transform duration-300"
         />
         {/* Hover overlay */}
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+        {/* <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
           <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-semibold">
             View Bio
           </span>
         </div>
-      </div>
+      </div> */}
       <div className="py-4">
         <h3 className="text-[24px] font-medium mb-2 group-hover:text-primary transition-colors">
           {name}

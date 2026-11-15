@@ -2,22 +2,28 @@
 
 import Link from "next/link";
 import AboutUs from "../AboutUs";
-import { statsData } from "@/utils/data/statsData";
 import SectionTitle from "../ui/SectionTitle";
 import StatCard from "../ui/StatCard";
-import { servicesData } from "@/utils/data/servicesData";
 import ServiceCard from "../ui/ServiceCard";
 import FeatureCard from "../ui/FeatureCard";
-import { featuresData } from "@/utils/data/featuresData";
-import { solutionData } from "@/utils/data/solutionData";
 import SolutionCard from "../ui/SolutionCard";
+import TeamSolutionCard from "../ui/TeamSolutionCard";
 import GetInTouch from "../GetInTouch";
 import ServiceSection from "../ServiceSection";
 import Image from "next/image";
 import GetInTouchButton from "../button/GetInTouchButton";
 import { motion } from "framer-motion";
 import { item, parentItem } from "@/utils/motion";
-import { teamMembers } from "@/utils/data/teamMembers";
+import {
+  heroContent,
+  statsData,
+  whatWeDoSection,
+  whyChooseUsSection,
+  ictSolutionsSection,
+  productsSection,
+  teamSection,
+  ctaBanner,
+} from "@/utils/content";
 // import TeamCard from "../ui/TeamCard";
 
 
@@ -30,24 +36,24 @@ const LandingPageUI = () => {
           <div className="py-40 opacity-0 md:py-52 px-4 max-width">
             <div className=" text-white text-center md:text-start">
               <h1 className="  font-semibold md:hidden text-5xl md:text-[64px] md:leading-[80px]  uppercase">
-                Business, Simplifying Complexity.
+                {heroContent.headlineMobile}
               </h1>
               <h1 className=" hidden  font-semibold md:block text-5xl md:text-[64px] md:leading-[80px]  uppercase">
-                Innovating Business, Simplifying Complexity.
+                {heroContent.headlineDesktop}
               </h1>
               <p className="  mt-5 text-[24px] font-openSans">
-                Transforming businesses through tailored software solutions.
+                {heroContent.subheadline}
               </p>
             </div>
             <div className=" md:flex-row w-full uppercase flex flex-col gap-[30px] mt-[64px]">
-              <Link href={"#"}>
+              <Link href={heroContent.primaryButton.href}>
                 <button className="uppercase md:px-5 w-full bg-secondary hover:scale-95 duration-500 transition-all h-[50px] text-[14px] font-semibold text-white rounded-[5px]">
-                  learn more{" "}
+                  {heroContent.primaryButton.label}{" "}
                 </button>
               </Link>
-              <Link href={"/contact"}>
+              <Link href={heroContent.secondaryButton.href}>
                 <button className=" border-2 md:px-5 hover:scale-95 duration-500 transition-all border-white font-semibold h-[50px] text-[14px] text-white  uppercase w-full rounded-[5px]">
-                  contact us
+                  {heroContent.secondaryButton.label}
                 </button>
               </Link>
             </div>
@@ -63,33 +69,33 @@ const LandingPageUI = () => {
                 variants={item}
                 className="  font-semibold md:hidden text-5xl md:text-[64px] md:leading-[80px]  uppercase"
               >
-                Business, Simplifying Complexity.
+                {heroContent.headlineMobile}
               </motion.h1>
               <motion.h1
                 variants={item}
                 className=" hidden  font-semibold md:block text-5xl md:text-[64px] md:leading-[80px]  uppercase"
               >
-                Innovating Business, Simplifying Complexity.
+                {heroContent.headlineDesktop}
               </motion.h1>
               <motion.p
                 variants={item}
                 className="  mt-5 text-[24px] font-openSans"
               >
-                Transforming businesses through tailored software solutions.
+                {heroContent.subheadline}
               </motion.p>
             </div>
             <motion.div
               variants={item}
               className=" md:flex-row w-full uppercase flex flex-col gap-[30px] mt-[64px]"
             >
-              <Link href={"#"}>
+              <Link href={heroContent.primaryButton.href}>
                 <button className="uppercase md:px-5 w-full bg-secondary hover:scale-95 duration-500 transition-all h-[50px] text-[14px] font-semibold text-white rounded-[5px]">
-                  learn more{" "}
+                  {heroContent.primaryButton.label}{" "}
                 </button>
               </Link>
-              <Link href={"/contact"}>
+              <Link href={heroContent.secondaryButton.href}>
                 <button className=" border-2 md:px-5 hover:scale-95 duration-500 transition-all border-white font-semibold h-[50px] text-[14px] text-white  uppercase w-full rounded-[5px]">
-                  contact us
+                  {heroContent.secondaryButton.label}
                 </button>
               </Link>
             </motion.div>
@@ -115,13 +121,10 @@ const LandingPageUI = () => {
       <motion.section className=" relative z-20   bg-foreground py-10 md:py-20">
         <motion.div {...parentItem} className="  max-width ">
           <motion.div variants={item} className=" text-center px-4 ">
-            <SectionTitle title="What We Do" />
-            <h2 className=" mt-2 main-header">Solutions That Drive Success</h2>
+            <SectionTitle title={whatWeDoSection.sectionTitle} />
+            <h2 className=" mt-2 main-header">{whatWeDoSection.heading}</h2>
             <p className=" main-h5  text-divider-300  font-inter">
-              We specialize in workflow automation, data management systems,
-              cloud platforms, and mobile apps. Our solutions simplify
-              complexity and empower your business to thrive in a competitive
-              landscape.
+              {whatWeDoSection.description}
             </p>
           </motion.div>
 
@@ -129,7 +132,7 @@ const LandingPageUI = () => {
             {...parentItem}
             className="hidden md:grid px-4 grid-cols-1 mt-[64px]  md:grid-cols-2 lg:grid-cols-3 gap-5"
           >
-            {servicesData.map((service, index) => (
+            {whatWeDoSection.services.map((service, index) => (
               <ServiceCard key={index} {...service} />
             ))}
           </motion.div>
@@ -143,15 +146,10 @@ const LandingPageUI = () => {
       >
         <div className="  max-width ">
           <motion.div variants={item} className=" text-center px-4 ">
-            <SectionTitle title="WHY CHOOSE US?" />
-            <h2 className=" mt-2 main-header">
-              Why We’re Your Perfect Partner
-            </h2>
+            <SectionTitle title={whyChooseUsSection.sectionTitle} />
+            <h2 className=" mt-2 main-header">{whyChooseUsSection.heading}</h2>
             <p className="main-h5 text-divider-300  font-inter">
-              Our dedication to innovation, personalized solutions, and agile
-              development sets us apart. We deliver transformative results
-              tailored to your business needs, ensuring seamless success and
-              growth.
+              {whyChooseUsSection.description}
             </p>
           </motion.div>
         </div>
@@ -160,7 +158,7 @@ const LandingPageUI = () => {
           {...parentItem}
           className="grid  max-width  px-4 grid-cols-1 mt-[64px] pb-10 md:pb-20 md:grid-cols-3  gap-5"
         >
-          {featuresData.map((feature, index) => (
+          {whyChooseUsSection.features.map((feature, index) => (
             <FeatureCard key={index} {...feature} />
           ))}
         </motion.div>
@@ -169,14 +167,14 @@ const LandingPageUI = () => {
       <section className="relative z-20 ">
         <div className=" bg-primary relative md:flex md:flex-row-reverse text-white">
           <Image
-            src="/images/a-man.png"
+            src={ictSolutionsSection.imageMobile}
             className=" object-cover md:hidden object-top w-full h-[350px] "
             width={400}
             height={400}
             alt=""
           />
           <Image
-            src="/images/Frame-image.png"
+            src={ictSolutionsSection.imageDesktop}
             className=" object-cover  object-right-top hidden md:flex  w-full h-[589px] "
             width={400}
             height={400}
@@ -192,21 +190,18 @@ const LandingPageUI = () => {
                 variants={item}
                 className=" mt-2 text-[24px] md:text-[32px] md:leading-[64px] uppercase leading-[45px] font-semibold"
               >
-                Trusted for Cutting-Edge ICT Solutions
+                {ictSolutionsSection.heading}
               </motion.h2>
               <motion.p
                 variants={item}
                 className="text-[14px] mt-2 leading-[32px] md:text-[18px] md:leading-[32px] font-inter"
               >
-                From enterprise IT infrastructure to seamless event hall booking
-                systems, our solutions are designed to drive innovation and
-                efficiency. Empower your business with technology that works for
-                you.
+                {ictSolutionsSection.description}
               </motion.p>
             </div>
             <motion.div variants={item} className=" px-4 pb-14">
               <button className="uppercase hover:scale-95 duration-500 transition-all   px-4 bg-secondary h-[50px] text-[14px] font-semibold text-white rounded-[5px]">
-                Discover Our ICT Solutions
+                {ictSolutionsSection.buttonText}
               </button>
             </motion.div>
           </motion.div>
@@ -216,15 +211,12 @@ const LandingPageUI = () => {
       <section className="relative z-20   bg-foreground py-10 md:py-20 ">
         <motion.div {...parentItem} className=" max-width ">
           <motion.div variants={item} className=" text-center px-4 ">
-            <SectionTitle title="Our Products" />
+            <SectionTitle title={productsSection.sectionTitle} />
             <h2 className=" mt-2 main-header">
-              Our Innovative Product Solutions
+              {productsSection.heading}
             </h2>
             <p className=" main-h5  text-divider-300  font-inter">
-              Explore a range of tailored enterprise solutions designed to
-              optimize workflows, manage data efficiently, and enhance
-              productivity. From mobile applications to robust cloud platforms,
-              our products drive modern businesses toward success.
+              {productsSection.description}
             </p>
           </motion.div>
 
@@ -232,7 +224,7 @@ const LandingPageUI = () => {
             {...parentItem}
             className="grid px-4 grid-cols-2  mt-[64px] md:grid-cols-2  gap-5 md:gap-10"
           >
-            {solutionData.map((solution, index) => (
+            {productsSection.products.map((solution, index) => (
               <SolutionCard key={index} {...solution} />
             ))}
           </motion.div>
@@ -242,21 +234,18 @@ const LandingPageUI = () => {
       <section className="relative z-20   bg-foreground py-10 md:py-20 ">
         <motion.div {...parentItem} className=" max-width ">
           <motion.div variants={item} className=" text-center px-4 ">
-            <SectionTitle title="Our Team" />
+            <SectionTitle title={teamSection.sectionTitle} />
             <h2 className=" mt-2 main-header">
-              Our Team Members
+              {teamSection.heading}
             </h2>
           
           </motion.div>
 
-          <motion.div
-            {...parentItem}
-            className="grid px-4 grid-cols-2  mt-[64px] md:grid-cols-2  gap-5 md:gap-10"
-          >
-            {teamMembers.map((solution, index) => (
-              <SolutionCard title={""} key={index} {...solution} />
+          <div className="grid px-4 grid-cols-2 mt-[64px] md:grid-cols-2 gap-5 md:gap-10">
+            {teamSection.members.map((member, index) => (
+              <TeamSolutionCard key={index} {...member} />
             ))}
-          </motion.div>
+          </div>
         </motion.div>
       </section>
 
@@ -270,7 +259,7 @@ const LandingPageUI = () => {
               variants={item}
               className=" mt-2 text-[24px] md:text-[32px] md:leading-[64px] uppercase leading-[45px] font-semibold"
             >
-              Empowering Businesses with Custom Software Solutions for Success
+              {ctaBanner.heading}
             </motion.h2>
             <GetInTouchButton />
           </motion.div>

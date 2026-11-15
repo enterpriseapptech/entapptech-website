@@ -34,7 +34,7 @@ const teamMembers = [
   {
     id: 1,
     name: 'Isaac Adejo Onekutu',
-    role: 'Founder & CEO',
+    role: 'DevOps, Cloud & AI Engineer',
     image: '/images/ceo1.png',
     order: 1,
     description: `Isaac A. Onekutu is a skilled DevOps Engineer with a strong background in automating CI/CD pipelines, containerization, and Infrastructure as Code (IaC) across cloud environments. He is proficient in scripting, Linux administration, and using monitoring tools to enhance system reliability.
@@ -111,7 +111,7 @@ async function seedContactInfo() {
     zipCode: '37210',
     googleMapsUrl:
       'https://maps.google.com/?q=2805+Foster+Avenue+Suite+204+Nashville+TN+37210',
-    phone: '+1 (615) 524-2890',
+    phone: '+1 (615) 282-1515',
     email: 'support@entapptech.com',
   })
   console.log('Seeded contactInfo')

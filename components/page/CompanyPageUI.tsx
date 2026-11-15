@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import SectionTitle from "../ui/SectionTitle";
-import { servicesData } from "@/utils/data/servicesData";
 import ServiceCard from "../ui/ServiceCard";
 import { getTeamMembers, TeamMember } from "@/lib/sanityQueries";
 import TeamCard from "../ui/TeamCard";
@@ -12,22 +11,39 @@ import { motion } from "framer-motion";
 import { item, parentItem } from "@/utils/motion";
 import PageHeroSection from "../ui/PageHeroSection";
 import TeamMemberModal from "../ui/TeamMemberModal";
+import {
+  whatWeDoSection,
+  companyPageContent,
+  pageHeroContent,
+  ctaBanner,
+  teamSection,
+} from "@/utils/content";
+
+// Fallback team data from utils/content.ts, used while Sanity is unavailable.
+const fallbackTeamMembers: TeamMember[] = teamSection.members.map((member) => ({
+  _id: String(member.id),
+  name: member.name,
+  role: member.role,
+  image: member.image ?? null,
+  description: member.description,
+  order: member.id,
+}));
 
 const CompanyPageUI = () => {
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const [teamMembers, setTeamMembers] =
+    useState<TeamMember[]>(fallbackTeamMembers);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchTeamMembers() {
       try {
         const members = await getTeamMembers();
-        setTeamMembers(members);
+        if (members.length > 0) {
+          setTeamMembers(members);
+        }
       } catch (error) {
         console.error('Error fetching team members:', error);
-      } finally {
-        setLoading(false);
       }
     }
     fetchTeamMembers();
@@ -48,18 +64,15 @@ const CompanyPageUI = () => {
 
   return (
     <main className="font-montserrat">
-      <PageHeroSection title="Company" bg={`bg-company-hero`} />
+      <PageHeroSection title={pageHeroContent.company} bg={`bg-company-hero`} />
 
       <motion.section className="relative z-20 bg-foreground py-10 md:py-20">
         <motion.div {...parentItem} className="max-width">
           <motion.div variants={item} className="text-center px-4">
-            <SectionTitle title="What We Do" />
-            <h2 className="mt-2 main-header">Solutions That Drive Success</h2>
+            <SectionTitle title={whatWeDoSection.sectionTitle} />
+            <h2 className="mt-2 main-header">{whatWeDoSection.heading}</h2>
             <p className="main-h5 text-divider-300 font-inter">
-              We specialize in workflow automation, data management systems,
-              cloud platforms, and mobile apps. Our solutions simplify
-              complexity and empower your business to thrive in a competitive
-              landscape.
+              {whatWeDoSection.description}
             </p>
           </motion.div>
 
@@ -67,7 +80,7 @@ const CompanyPageUI = () => {
             {...parentItem}
             className="hidden md:grid px-4 grid-cols-1 mt-[64px] md:grid-cols-2 lg:grid-cols-3 gap-5"
           >
-            {servicesData.map((service, index) => (
+            {whatWeDoSection.services.map((service, index) => (
               <ServiceCard key={index} {...service} />
             ))}
           </motion.div>
@@ -85,7 +98,7 @@ const CompanyPageUI = () => {
               variants={item}
               className="mt-2 text-[24px] md:text-[32px] md:leading-[64px] uppercase leading-[45px] font-semibold"
             >
-              Empowering Businesses with Custom Software Solutions for Success
+              {ctaBanner.heading}
             </motion.h2>
             <GetInTouchButton />
           </motion.div>
@@ -95,16 +108,12 @@ const CompanyPageUI = () => {
       <section className="relative z-20 bg-white py-10 md:py-20">
         <motion.div {...parentItem} className="max-width">
           <motion.div variants={item} className="text-center px-4">
-            <SectionTitle title="WHO WE ARE" />
+            <SectionTitle title={companyPageContent.whoWeAre.sectionTitle} />
             <h2 className="mt-2 main-header">
-              Meet the Team Behind the Innovation
+              {companyPageContent.whoWeAre.heading}
             </h2>
             <p className="main-h5 text-divider-300 font-inter">
-              At the heart of Enterprise Application Tech LLC is a dedicated
-              team of experts committed to crafting innovative solutions. With
-              diverse skills and a shared vision, we collaborate to transform
-              complex challenges into impactful software solutions that drive
-              growth and success.
+              {companyPageContent.whoWeAre.description}
             </p>
           </motion.div>
 
@@ -112,9 +121,7 @@ const CompanyPageUI = () => {
             {...parentItem}
             className="grid px-4 grid-cols-1 md:grid-cols-3 mt-[64px] gap-5"
           >
-            {loading ? (
-              <p className="text-center col-span-3">Loading team members...</p>
-            ) : teamMembers.length > 0 ? (
+            {teamMembers.length > 0 ? (
               teamMembers.map((member) => (
                 <TeamCard
                   key={member._id}

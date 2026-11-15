@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Swiper as SwiperType } from "swiper/types";
 import ServiceCard from "./ui/ServiceCard";
-import { servicesData } from "@/utils/data/servicesData";
+import { whatWeDoSection } from "@/utils/content";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 
 // Import Swiper styles
@@ -44,7 +44,7 @@ const ServiceSection: React.FC = () => {
           {...sliderSettings}
           style={{ paddingRight: "1rem", paddingLeft: "1rem" }}
         >
-          {[...servicesData].map((service, index: number) => (
+          {[...whatWeDoSection.services].map((service, index: number) => (
             <SwiperSlide key={index}>
               <ServiceCard {...service} />
             </SwiperSlide>

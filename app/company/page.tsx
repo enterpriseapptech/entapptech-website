@@ -1,8 +1,9 @@
 import CompanyPageUI from "@/components/page/CompanyPageUI";
 import { Metadata } from "next";
+import { seoContent } from "@/utils/content";
 
 export const metadata: Metadata = {
-  title: "ENTAPP TECH | Company",
+  title: seoContent.company.title,
 };
 
 const Company = () => {

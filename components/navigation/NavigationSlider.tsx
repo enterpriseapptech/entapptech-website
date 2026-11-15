@@ -1,4 +1,4 @@
-import { menuItems } from "@/utils/data/menuItems";
+import { menuItems, mobileMenuButtonText } from "@/utils/content";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -90,7 +90,7 @@ const NavigationSlider = ({
             className="uppercase  hover:scale-95 duration-500 transition-all 
            w-full px-4 bg-secondary h-[50px] text-[14px] font-semibold text-white rounded-[5px]"
           >
-            DISCOVER MORE
+            {mobileMenuButtonText}
           </button>
         </div>
       </div>

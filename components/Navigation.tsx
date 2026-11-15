@@ -12,7 +12,7 @@ import NavigationSlider from "./navigation/NavigationSlider";
 import Link from "next/link";
 import HeaderBanner from "./ui/HeaderBanner";
 import { usePathname } from "next/navigation";
-import { menuItems } from "@/utils/data/menuItems";
+import { menuItems } from "@/utils/content";
 
 const Navigation = () => {
   const [hideNavigation, setHideNavigation] = useState(true);

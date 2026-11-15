@@ -2,6 +2,7 @@ import Image from "next/image";
 import SectionTitle from "./ui/SectionTitle";
 import { BsArrowRight } from "react-icons/bs";
 import { motion } from "framer-motion";
+import { homeAboutSection } from "@/utils/content";
 
 const AboutUs = () => {
   const item = {
@@ -36,9 +37,9 @@ const AboutUs = () => {
         className=" max-width"
       >
         <motion.div variants={item} className=" text-center px-4 ">
-          <SectionTitle title="About us" />
+          <SectionTitle title={homeAboutSection.sectionTitle} />
           <h2 className=" mt-2 md:hidden text-[24px] uppercase leading-[45px] font-semibold">
-            Discover Our Passion for Innovation
+            {homeAboutSection.headingMobile}
           </h2>
         </motion.div>
 
@@ -50,25 +51,19 @@ const AboutUs = () => {
             height={200}
             width={200}
             alt=""
-            src="/images/vision-1.png"
+            src={homeAboutSection.image}
             className=" w-full h-[223px] md:h-full object-cover"
           />
           <div className="">
             <h2 className=" hidden md:flex mt-2 text-[32px]  uppercase leading-[64px] font-semibold">
-              Driving Tomorrow&apos;s Solutions, Today
+              {homeAboutSection.headingDesktop}
             </h2>
             <p className="  text-[14px] md:text-[18px] text-center md:mt-4 md:text-start text-divider-300 font-openSans">
-              At EntApp, we are dedicated to transforming businesses through
-              innovative, custom software solutions. We specialize in
-              simplifying the complexities of event management by providing
-              seamless, user-friendly platforms for event hall bookings. Our
-              mission is to streamline the event planning process and enhance
-              customer experiences, helping businesses succeed with tailored
-              solutions that fit their unique needs.
+              {homeAboutSection.description}
             </p>
             <div className=" mt-5 flex justify-end">
               <button className="  hover:font-semibold duration-500 transition-all  text-secondary items-center flex gap-4">
-                <span className=" italic">Learn more about us</span>
+                <span className=" italic">{homeAboutSection.linkText}</span>
                 <BsArrowRight size={24} />
               </button>
             </div>

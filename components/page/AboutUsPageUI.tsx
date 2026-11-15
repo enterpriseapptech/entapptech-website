@@ -1,6 +1,6 @@
 "use client";
 
-import { statsData } from "@/utils/data/statsData";
+import { statsData, aboutPageContent, pageHeroContent, ctaBanner } from "@/utils/content";
 import StatCard from "../ui/StatCard";
 import Image from "next/image";
 import GetInTouchButton from "../button/GetInTouchButton";
@@ -11,7 +11,7 @@ import PageHeroSection from "../ui/PageHeroSection";
 const AboutUsPageUI = () => {
   return (
     <main className="  font-montserrat ">
-      <PageHeroSection title="ABOUT US" bg="bg-about-us-hero" />
+      <PageHeroSection title={pageHeroContent.about} bg="bg-about-us-hero" />
 
       <section className=" relative  pt-10 md:pt-20 z-20 pb-10 md:pb-20  bg-white">
         <motion.div {...parentItem} className=" max-width">
@@ -22,23 +22,16 @@ const AboutUsPageUI = () => {
             <div className="">
               <h2 className="  flex mt-2 text-[32px]  uppercase leading-[64px] font-semibold">
                 <h2 className=" mt-2  text-[24px] uppercase leading-[45px] font-semibold">
-                  Where Innovation Meets Simplicity
+                  {aboutPageContent.intro.heading}
                 </h2>
               </h2>
               <p className="  text-[14px] md:text-[18px]  md:mt-4 md:text-start text-divider-300 font-openSans">
-                At EntApp, we are dedicated to transforming businesses through
-                innovative, custom software solutions. We specialize in
-                simplifying the complexities of event management by providing
-                seamless, user-friendly platforms for event hall bookings. Our
-                mission is to streamline the event planning process and enhance
-                customer experiences, helping businesses succeed with tailored
-                solutions that fit their unique needs.
+                {aboutPageContent.intro.description}
               </p>
               <div className=" mt-5 flex justify-start">
                 <button className="  text-start  duration-500 transition-all   font-semibold flex gap-4">
                   <span className=" italic">
-                    Building Tomorrow’s Businesses with Custom Software
-                    Solutions
+                    {aboutPageContent.intro.highlight}
                   </span>
                 </button>
               </div>
@@ -47,7 +40,7 @@ const AboutUsPageUI = () => {
               height={200}
               width={200}
               alt=""
-              src="/images/vision-1.png"
+              src={aboutPageContent.intro.image}
               className=" w-full h-[223px] md:h-full object-cover"
             />
           </motion.div>
@@ -83,36 +76,29 @@ const AboutUsPageUI = () => {
               height={200}
               width={200}
               alt=""
-              src="/images/team-about.png"
+              src={aboutPageContent.image}
               className=" w-full h-[223px] md:h-full object-cover"
             />
             <div className=" py-5 md:py-10">
               <div>
                 <h2 className="  flex mt-2 text-[32px]  uppercase leading-[64px] font-semibold">
                   <h2 className=" mt-2  text-[24px] uppercase leading-[45px] font-semibold">
-                    Mission
+                    {aboutPageContent.mission.heading}
                   </h2>
                 </h2>
                 <p className="  text-[14px] md:text-[18px]  md:mt-4 md:text-start text-divider-300 font-openSans">
-                  Our mission is to design and deliver innovative software
-                  solutions that empower business to thrive. We are committed to
-                  combining expertise, creativity and collaboration to transform
-                  challenges, opportunities, ensuring technology is not just
-                  accessible but impactful.
+                  {aboutPageContent.mission.description}
                 </p>
               </div>
 
               <div className=" mt-20 md:mt-40">
                 <h2 className="  flex mt-2 text-[32px]  uppercase leading-[64px] font-semibold">
                   <h2 className=" mt-2  text-[24px] uppercase leading-[45px] font-semibold">
-                    Vision
+                    {aboutPageContent.vision.heading}
                   </h2>
                 </h2>
                 <p className="  text-[14px] md:text-[18px] md:mt-4 md:text-start text-divider-300 font-openSans">
-                  We aspire to create a world where businesses of all sizes can
-                  harness technology effortlessly. By delivering custom,
-                  user-focused software. We simplified complexity, fuel
-                  innovation and unlock sustainable growth.
+                  {aboutPageContent.vision.description}
                 </p>
               </div>
             </div>
@@ -130,7 +116,7 @@ const AboutUsPageUI = () => {
               variants={item}
               className=" mt-2 text-[24px] md:text-[32px] md:leading-[64px] uppercase leading-[45px] font-semibold"
             >
-              Empowering Businesses with Custom Software Solutions for Success
+              {ctaBanner.heading}
             </motion.h2>
             <GetInTouchButton />
           </motion.div>

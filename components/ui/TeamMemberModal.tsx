@@ -1,9 +1,9 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+// import Image from "next/image";
 import { X } from "lucide-react";
-import { urlFor } from "@/lib/sanity";
+// import { urlFor } from "@/lib/sanity";
 import { TeamMember } from "@/lib/sanityQueries";
 
 interface TeamMemberModalProps {
@@ -19,7 +19,7 @@ const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
 }) => {
   if (!member) return null;
 
-  const imageUrl = member.image ? urlFor(member.image).url() : '/images/image.png';
+  // const imageUrl = member.image ? urlFor(member.image).url() : '/images/image.png';
 
   return (
     <AnimatePresence>
@@ -44,7 +44,8 @@ const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
             >
               {/* Header */}
               <div className="relative">
-                <div className="w-full flex items-center justify-center ">
+                {/* Image commented out for now */}
+                {/* <div className="w-full flex items-center justify-center ">
                   <Image
                     src={imageUrl}
                     alt={member.name}
@@ -52,7 +53,7 @@ const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                     height={300}
                     className="w-[50%] h-56 md:h-96 object-cover rounded-full overflow-clip"
                   />
-                </div>
+                </div> */}
                 <button
                   onClick={onClose}
                   className="absolute top-4 right-4 bg-white/90 hover:bg-white rounded-full p-2 transition-colors"

@@ -1,4 +1,5 @@
 import LandingPageUI from "@/components/page/LandingPageUI";
+import { seoContent } from "@/utils/content";
 import { ResolvingMetadata } from "next";
 
 type Props = {
@@ -12,16 +13,12 @@ export async function generateMetadata({}: Props, parent: ResolvingMetadata) {
 
   // generate metadata
   const metadata = {
-    title: "ENTAPP TECH",
-    description: "Transforming businesses through tailored software solutions.",
+    title: seoContent.home.title,
+    description: seoContent.home.description,
     openGraph: {
-      title: "ENTAPP TECH",
-      description:
-        "Transforming businesses through tailored software solutions.", 
-      images: [
-        "https://i.ibb.co/FDKV2gG/Hero-Section-2.png",
-        ...previousImages,
-      ].filter(Boolean),
+      title: seoContent.home.title,
+      description: seoContent.home.description,
+      images: [seoContent.home.shareImage, ...previousImages].filter(Boolean),
     },
   };
 

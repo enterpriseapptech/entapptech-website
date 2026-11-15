@@ -1,9 +1,22 @@
 import { LuPhone } from "react-icons/lu";
 import { TbClockHour4 } from "react-icons/tb";
-import { FaFacebookF, FaTwitter, FaSlack } from "react-icons/fa";
+import { FaFacebookF, FaTwitter } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { motion } from "framer-motion";
+import { headerBannerContent } from "@/utils/content";
 
+const getSocialIcon = (platform: string) => {
+  switch (platform) {
+    case "twitter":
+      return <FaTwitter size={16} />;
+    case "facebook":
+      return <FaFacebookF size={16} />;
+    case "linkedin":
+      return <FaLinkedinIn size={16} />;
+    default:
+      return null;
+  }
+};
 
 const HeaderBanner = ({ scroll }: { scroll: boolean }) => {
   return (
@@ -16,50 +29,32 @@ const HeaderBanner = ({ scroll }: { scroll: boolean }) => {
         <div className=" flex items-center gap-5">
           <div className=" flex items-center gap-2">
             <TbClockHour4 size={16} className=" text-secondary" />
-            <span>Mon - Sat 9:00 - 18:00</span>
+            <span>{headerBannerContent.hours}</span>
           </div>
           <div className=" flex items-center gap-2">
             <LuPhone size={16} className=" text-secondary" />
-            <span>(+1) 61552 42890</span>
+            <span>{headerBannerContent.phone}</span>
           </div>
         </div>
         <div className=" flex  flex-1  justify-end items-center gap-10">
           <div className=" flex items-center gap-5">
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaTwitter size={16} />
-            </a>
-            <a
-              href="https://www.facebook.com/people/Enterprise-App-Technology-LLC/61573028886140/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaFacebookF size={16} />
-            </a>
-            <a
-              href="https://linkedin.com/company/enterprise-app-technology-inc"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaLinkedinIn size={16} />
-            </a>
-            <a
-              href="https://slack.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaSlack size={16} />
-            </a>
+            {headerBannerContent.socialLinks.map((social, index) => (
+              <a
+                key={index}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {getSocialIcon(social.platform)}
+              </a>
+            ))}
           </div>
           <button
             className={`uppercase bg-secondary px-5 overflow-hidden  items-center justify-center duration-500 transition-all ${
               scroll ? " h-[0px] overflow-hidden" : "h-[50px]"
             }`}
           >
-            Fix an appointment
+            {headerBannerContent.appointmentButtonText}
           </button>
         </div>
       </div>

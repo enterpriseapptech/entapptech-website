@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { MapPin, Phone, Mail, Linkedin, Twitter, Facebook, Instagram, Github, Youtube } from 'lucide-react';
 import { getContactInfo, ContactInfo } from "@/lib/sanityQueries";
+import { contactDetails, siteInfo } from "@/utils/content";
 
 const getSocialIcon = (platform: string) => {
   switch (platform) {
@@ -31,11 +32,15 @@ export default async function Footer() {
 
   const address = contactInfo
     ? `${contactInfo.address}, ${contactInfo.city}, ${contactInfo.state} ${contactInfo.zipCode}`
-    : "2805 Foster Avenue, Suite 204\nNashville, TN 37210";
+    : `${contactDetails.addressLine}, ${contactDetails.city}, ${contactDetails.state} ${contactDetails.zipCode}`;
 
-  const googleMapsUrl = contactInfo?.googleMapsUrl || "https://maps.google.com/?q=2805+Foster+Avenue+Suite+204+Nashville+TN+37210";
-  const phone = contactInfo?.phone || "+1 (615) 524-2890";
-  const email = contactInfo?.email || "support@entapptech.com";
+  const googleMapsUrl = contactInfo?.googleMapsUrl || contactDetails.googleMapsUrl;
+  const phone = contactInfo?.phone || contactDetails.phone;
+  const email = contactInfo?.email || contactDetails.email;
+
+  const socialLinks = contactInfo?.socialLinks?.length
+    ? contactInfo.socialLinks
+    : contactDetails.socialLinks;
 
   return (
     <div className="bg-primary text-white py-8 px-4">
@@ -89,9 +94,9 @@ export default async function Footer() {
             </a>
 
             {/* Social Links */}
-            {contactInfo?.socialLinks && contactInfo.socialLinks.length > 0 && (
+            {socialLinks.length > 0 && (
               <div className="flex items-center justify-center md:justify-start gap-4 mt-4">
-                {contactInfo.socialLinks.map((social, index) => (
+                {socialLinks.map((social, index) => (
                   <a
                     key={index}
                     href={social.url}
@@ -112,7 +117,8 @@ export default async function Footer() {
           <div className="text-center text-[14px] text-gray-300">
             <span>
               <span className="text-secondary font-semibold">ENTAPP</span>
-              {" "}Copyright © 2025 All Rights Reserved
+              {" "}
+              {siteInfo.copyright}
             </span>
           </div>
         </div>

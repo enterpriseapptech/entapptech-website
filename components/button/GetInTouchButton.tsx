@@ -2,6 +2,7 @@
 
 import { item } from "@/utils/motion";
 import { motion } from "framer-motion";
+import { ctaBanner } from "@/utils/content";
 
 const GetInTouchButton = () => {
   return (
@@ -16,7 +17,7 @@ const GetInTouchButton = () => {
         }
       }}
     >
-      get in touch
+      {ctaBanner.buttonText}
     </motion.button>
   );
 };

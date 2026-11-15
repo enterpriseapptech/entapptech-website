@@ -6,8 +6,10 @@ import { useState } from "react";
 import { toast, Toaster } from "sonner";
 import { contactUsEmail } from "@/utils/email-functions";
 import { AiOutlineLoading } from "react-icons/ai";
+import { getInTouchContent } from "@/utils/content";
 
 const GetInTouchForm = () => {
+  const formCopy = getInTouchContent.form;
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     fullName: "",
@@ -52,14 +54,10 @@ const GetInTouchForm = () => {
         ...values,
       });
 
-      toast.success(
-        "Your details have been submitted. We will get back to you shortly."
-      );
+      toast.success(formCopy.successMessage);
     } catch (error) {
       console.log(error);
-      toast.error(
-        "An error occurred while submitting your details. Please try again."
-      );
+      toast.error(formCopy.errorMessage);
     } finally {
       setLoading(false);
     }
@@ -74,8 +72,8 @@ const GetInTouchForm = () => {
         type="text"
         id="full-name"
         name="full-name"
-        label="Full Name"
-        placeholder="Enter your full name"
+        label={formCopy.fullNameLabel}
+        placeholder={formCopy.fullNamePlaceholder}
         onChange={(e) =>
           setValues((prev) => ({
             ...prev,
@@ -91,8 +89,8 @@ const GetInTouchForm = () => {
         type="email"
         id="email"
         name="email"
-        label="Email"
-        placeholder="Enter your email"
+        label={formCopy.emailLabel}
+        placeholder={formCopy.emailPlaceholder}
         value={values.email}
         onChange={(e) =>
           setValues((prev) => ({
@@ -108,7 +106,7 @@ const GetInTouchForm = () => {
           htmlFor="phone-number"
           className="block  font-medium text-[#414651] text-[14px]  font-montserrat"
         >
-          Phone Number
+          {formCopy.phoneLabel}
         </label>
         <div className="flex mt-1 border border-divider rounded-[5px] h-[44px] items-center">
           <select
@@ -140,7 +138,7 @@ const GetInTouchForm = () => {
             id="phone-number"
             name="phone-number"
             className="w-full px-4 py-2  text-[14px] rounded-[5px] h-[44px] bg-transparent rounded-r-md focus:outline-none focus:ring-none  outline-none"
-            placeholder="Enter your phone number"
+            placeholder={formCopy.phonePlaceholder}
             onChange={(e) =>
               setValues((prev) => ({
                 ...prev,
@@ -158,13 +156,13 @@ const GetInTouchForm = () => {
           htmlFor="message"
           className="block  font-medium text-[#414651] text-[14px] pb-1  font-montserrat"
         >
-          Your Message
+          {formCopy.messageLabel}
         </label>
         <textarea
           id="message"
           name="message"
           className="w-full px-4 py-2 border   text-[14px]  border-divivder mt-1 rounded-md focus:outline-none focus:ring-none"
-          placeholder="Enter a message..."
+          placeholder={formCopy.messagePlaceholder}
           rows={4}
           onChange={(e) =>
             setValues((prev) => ({
@@ -181,7 +179,7 @@ const GetInTouchForm = () => {
         disabled={loading}
         className=" disabled:opacity-75 w-full   flex items-center justify-center text-center gap-2 max-w-[170px]  h-[50px]  uppercase text-[14px] bg-secondary text-white px-4 rounded-[5px] font-semibold hover:scale-95 duration-500 transition-all "
       >
-        <span>Message Us</span>
+        <span>{formCopy.submitButtonText}</span>
         {loading && (
           <AiOutlineLoading
             size={20}
