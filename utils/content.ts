@@ -322,7 +322,6 @@ export const teamSection = {
       id: 4,
       name: "Joshua Obaje",
       role: "Sr. Full Stack Developer - (Remote)",
-      image: "/images/team-images/joshua-obaje.jpg",
       description:
         "Joshua Obaje is a seasoned Full Stack Developer with expertise in building scalable web applications using modern technologies. His proficiency spans both frontend and backend development, with strong skills in React, Node.js, Python, and cloud platforms.\nJoshua has contributed to numerous enterprise-level projects, developing robust APIs, implementing responsive user interfaces, and optimizing database performance. His remote work expertise demonstrates exceptional communication skills and self-discipline, making him a valuable asset to distributed teams.\nHe holds a Bachelor's degree in Computer Science and has completed multiple certifications in cloud technologies and full-stack development. Joshua's ability to understand client requirements and translate them into technical solutions makes him an integral part of our development team.",
     },
